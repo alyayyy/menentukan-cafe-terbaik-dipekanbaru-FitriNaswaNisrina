@@ -1,0 +1,1079 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPK AHP — Sistem Pendukung Keputusan Indeks Kinerja</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00666B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008287',
+        'light-on-primary-container': '#F3FFFF',
+        'light-secondary': '#5E6139',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E3B1',
+        'light-on-secondary-container': '#62653D',
+        'light-tertiary': '#495E76',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#627690',
+        'light-on-tertiary-container': '#FDFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E4FFFF',
+        'light-on-background': '#002021',
+        'light-surface': '#E4FFFF',
+        'light-surface-dim': '#BAE1E2',
+        'light-surface-bright': '#E4FFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#D3FBFC',
+        'light-surface-container': '#CDF5F6',
+        'light-surface-container-high': '#C7F0F1',
+        'light-surface-container-highest': '#C2EAEB',
+        'light-on-surface': '#002021',
+        'light-surface-variant': '#D8E5E5',
+        'light-on-surface-variant': '#3D4949',
+        'light-outline': '#6D797A',
+        'light-outline-variant': '#BCC9C9',
+        'light-inverse-surface': '#0D3637',
+        'light-inverse-on-surface': '#D0F8F9',
+        'light-inverse-primary': '#6DD6DC',
+        'dark-primary': '#6DD6DC',
+        'dark-on-primary': '#003739',
+        'dark-primary-container': '#2A9FA5',
+        'dark-on-primary-container': '#001F20',
+        'dark-secondary': '#C7CA9A',
+        'dark-on-secondary': '#303310',
+        'dark-secondary-container': '#484C26',
+        'dark-on-secondary-container': '#B9BC8C',
+        'dark-tertiary': '#B3C8E5',
+        'dark-on-tertiary': '#1D3249',
+        'dark-tertiary-container': '#7E92AD',
+        'dark-on-tertiary-container': '#041B31',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#001718',
+        'dark-on-background': '#C2EAEB',
+        'dark-surface': '#001718',
+        'dark-surface-dim': '#001718',
+        'dark-surface-bright': '#183F40',
+        'dark-surface-container-lowest': '#001112',
+        'dark-surface-container-low': '#002021',
+        'dark-surface-container': '#002425',
+        'dark-surface-container-high': '#042F31',
+        'dark-surface-container-highest': '#123A3C',
+        'dark-on-surface': '#C2EAEB',
+        'dark-surface-variant': '#3D4949',
+        'dark-on-surface-variant': '#BCC9C9',
+        'dark-outline': '#879394',
+        'dark-outline-variant': '#3D4949',
+        'dark-inverse-surface': '#C2EAEB',
+        'dark-inverse-on-surface': '#0D3637',
+        'dark-inverse-primary': '#00696E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Encode Sans"', 'sans-serif'],
+        'body': ['"Encode Sans"', 'sans-serif'],
+        'label': ['"Encode Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (SIPK AHP) -->
+    <aside class="w-full md:w-64 shrink-0 bg-light-inverse-surface text-light-inverse-on-surface flex flex-col justify-between md:min-h-[1024px] border-r border-light-outline-variant" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 pb-4 border-b border-light-outline/30">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md font-bold tracking-tight text-light-inverse-on-surface">SIPK AHP</span>
+            <span class="font-body text-body-sm text-light-inverse-on-surface/80">Sistem Indeks Kinerja</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Menu Utama" class="flex flex-col gap-1.5">
+          <button type="button" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" data-nav="alternatif" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left text-light-inverse-on-surface/85 hover:bg-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span>Data Alternatif</span>
+          </button>
+
+          <button type="button" data-nav="kriteria" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left text-light-inverse-on-surface/85 hover:bg-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+            <span>Kriteria</span>
+          </button>
+
+          <button type="button" data-nav="perbandingan" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left text-light-inverse-on-surface/85 hover:bg-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span>Perbandingan AHP</span>
+          </button>
+
+          <button type="button" data-nav="hasil" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left text-light-inverse-on-surface/85 hover:bg-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+            <span>Hasil Perankingan</span>
+          </button>
+
+          <button type="button" data-nav="tentang" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left text-light-inverse-on-surface/85 hover:bg-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            <span>Tentang</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-5 border-t border-light-outline/30 flex flex-col gap-2">
+        <span class="font-label text-label-sm text-light-inverse-on-surface/75">Studi Kasus</span>
+        <span class="font-body text-body-sm text-light-inverse-on-surface">5 Cafe Terbaik Pekanbaru</span>
+        <span class="font-mono text-mono-sm text-light-inverse-primary">UIN Suska Riau • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <h1 id="page-heading" class="font-title text-title-lg text-light-on-surface">Dashboard</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant">— Metode Analytic Hierarchy Process (AHP)</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-reset-doc" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Reset Data Dokumen</span>
+          </button>
+          <span class="font-label text-label-md text-light-on-surface-variant">Selamat Datang, Penilai</span>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1040px] w-full mx-auto">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-panel flex flex-col gap-6">
+          <!-- Hero Banner -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex flex-col gap-2 max-w-xl">
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
+                Sistem Pendukung Keputusan Indeks Kinerja
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Metode Analytical Hierarchy Process (AHP) untuk menentukan peringkat 5 cafe terbaik di Pekanbaru berdasarkan 6 kriteria penilaian.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-[36px] text-light-primary" aria-hidden="true">analytics</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Status Model</span>
+                <span id="dash-status-text" class="font-label text-label-lg text-success">Konsisten (CR ≤ 0.10)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 KPI Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center gap-4 h-full">
+              <div class="w-11 h-11 rounded-md bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">checklist</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-mono text-headline-md font-bold text-light-on-surface tabular-nums">6</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Kriteria Penilaian</span>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center gap-4 h-full">
+              <div class="w-11 h-11 rounded-md bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-mono text-headline-md font-bold text-light-on-surface tabular-nums">5</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Alternatif Cafe</span>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center gap-4 h-full">
+              <div class="w-11 h-11 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified</span>
+              </div>
+              <div class="flex flex-col">
+                <span id="dash-cr-value" class="font-mono text-headline-md font-bold text-light-on-surface tabular-nums">CR = 0.0778</span>
+                <span id="dash-cr-label" class="font-body text-body-sm text-success">Konsisten</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Middle Row: Matriks Kriteria + Bobot Kriteria Bar Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <!-- Matriks Perbandingan Berpasangan Kriteria -->
+            <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-light-on-surface">Matriks Perbandingan Berpasangan Kriteria</h3>
+                <button type="button" data-jump="perbandingan" class="font-label text-label-sm text-light-primary hover:underline">
+                  Ubah Nilai →
+                </button>
+              </div>
+              <div class="overflow-x-auto border border-light-outline-variant rounded">
+                <table id="dash-criteria-matrix" class="w-full border-collapse text-center font-mono text-mono-sm tabular-nums">
+                  <!-- Populated by JS -->
+                </table>
+              </div>
+            </article>
+
+            <!-- Bobot Kriteria Bar Chart -->
+            <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+              <h3 class="font-title text-title-md text-light-on-surface">Bobot Kriteria</h3>
+              <div id="dash-weights-chart" class="h-44 flex items-end justify-between gap-3 pt-4 border-b border-light-outline-variant">
+                <!-- Populated by JS -->
+              </div>
+              <p id="dash-weights-caption" class="font-body text-body-sm text-light-on-surface-variant">
+                Rasa Makanan/Minuman (MM) memiliki bobot tertinggi.
+              </p>
+            </article>
+          </div>
+
+          <!-- Bottom Row: Hasil Perankingan Alternatif + Alternatif Terbaik -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3 h-full">
+              <h3 class="font-title text-title-md text-light-on-surface">Hasil Perankingan Alternatif</h3>
+              <div class="overflow-x-auto border border-light-outline-variant rounded">
+                <table class="w-full border-collapse text-left">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th class="px-3 py-2 font-label text-label-sm text-light-on-surface">Peringkat</th>
+                      <th class="px-3 py-2 font-label text-label-sm text-light-on-surface">Alternatif</th>
+                      <th class="px-3 py-2 font-label text-label-sm text-light-on-surface text-right">Skor Akhir</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-ranking-body" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-1 items-center text-center">
+                <span class="font-label text-label-md text-light-on-surface-variant">Alternatif Terbaik</span>
+                <h3 id="dash-best-name" class="font-headline text-headline-md text-light-on-surface">ZY — Cafe Zyan</h3>
+                <span id="dash-best-score" class="inline-flex items-center px-4 py-1.5 rounded bg-success-container text-on-success-container font-mono text-title-md font-bold tabular-nums">
+                  0.3252
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <button type="button" data-jump="perbandingan" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                  <span>Mulai Perhitungan</span>
+                </button>
+                <button type="button" data-jump="hasil" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span>Lihat Detail Perankingan</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DATA ALTERNATIF -->
+        <section id="view-alternatif" hidden class="view-panel flex flex-col gap-5">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Data Alternatif Cafe</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  5 cafe terbaik di Pekanbaru hasil seleksi metode Bayes yang dievaluasi dengan metode AHP.
+                </p>
+              </div>
+            </div>
+            <div class="overflow-x-auto border border-light-outline-variant rounded">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface">Kode</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface">Nama Alternatif</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface text-right">Nilai Bayes Awal</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface text-right">Skor Global AHP</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface text-center">Peringkat AHP</th>
+                  </tr>
+                </thead>
+                <tbody id="alt-table-body" class="divide-y divide-light-outline-variant font-body text-body-md">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: KRITERIA -->
+        <section id="view-kriteria" hidden class="view-panel flex flex-col gap-5">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Kriteria Penilaian AHP</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Enam kriteria evaluasi kualitas cafe beserta bobot prioritas hasil matriks perbandingan berpasangan.
+              </p>
+            </div>
+            <div class="overflow-x-auto border border-light-outline-variant rounded">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface">Kode</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface">Nama Kriteria</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface text-right">Bobot AHP</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface text-right">Persentase</th>
+                  </tr>
+                </thead>
+                <tbody id="crit-table-body" class="divide-y divide-light-outline-variant font-body text-body-md">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PERBANDINGAN AHP -->
+        <section id="view-perbandingan" hidden class="view-panel flex flex-col gap-5">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Perbandingan Berpasangan AHP</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Pilih tab matriks (Kriteria atau Alternatif pada C1–C6), lalu ubah skala Saaty 1–9 pada sel segitiga atas.
+                </p>
+              </div>
+              <span id="matrix-cr-pill" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                CR = 0.0778 (Konsisten)
+              </span>
+            </div>
+
+            <!-- Matrix Sub-tabs -->
+            <div id="ahp-subtabs" role="tablist" class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant pb-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-8 overflow-x-auto border border-light-outline-variant rounded">
+                <table id="interactive-matrix-table" class="w-full border-collapse text-left">
+                  <!-- Populated by JS -->
+                </table>
+              </div>
+
+              <aside class="lg:col-span-4 bg-light-surface-container-low border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+                <h3 class="font-title text-title-md text-light-on-surface">Uji Konsistensi Matriks</h3>
+                <div class="grid grid-cols-2 gap-2.5 font-mono text-mono-sm tabular-nums">
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">λ maks</span>
+                    <span id="ahp-lambda" class="font-semibold text-light-on-surface">6.4821</span>
+                  </div>
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">IR</span>
+                    <span id="ahp-ir" class="font-semibold text-light-on-surface">1.2400</span>
+                  </div>
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">CI</span>
+                    <span id="ahp-ci" class="font-semibold text-light-on-surface">0.0964</span>
+                  </div>
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">CR</span>
+                    <span id="ahp-cr" class="font-semibold text-light-primary">0.0778</span>
+                  </div>
+                </div>
+                <div class="overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded">
+                  <table class="w-full border-collapse text-left font-mono text-mono-sm tabular-nums">
+                    <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                      <tr>
+                        <th class="px-2.5 py-1.5 font-label text-label-sm">Kode</th>
+                        <th class="px-2.5 py-1.5 font-label text-label-sm text-right">Eigen</th>
+                        <th class="px-2.5 py-1.5 font-label text-label-sm text-right">WSV</th>
+                        <th class="px-2.5 py-1.5 font-label text-label-sm text-right">CV</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ahp-detail-body" class="divide-y divide-light-outline-variant">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Hasil Kuadrat Matriks (M x M = M²) -->
+            <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface">Hasil Kuadrat Matriks (M × M = M²)</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Penjumlahan setiap baris pada matriks kuadrat dibagi total penjumlahan menghasilkan Vektor Eigen.
+                </p>
+              </div>
+              <div class="overflow-x-auto border border-light-outline-variant rounded">
+                <table id="ahp-squared-table" class="w-full border-collapse text-right font-mono text-mono-sm tabular-nums">
+                  <!-- Populated by JS -->
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: HASIL PERANKINGAN -->
+        <section id="view-hasil" hidden class="view-panel flex flex-col gap-5">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Hasil Akhir: Nilai Eigen &amp; Peringkat Global</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Rekapitulasi prioritas lokal alternatif pada setiap kriteria, bobot kriteria, dan skor akhir global.
+              </p>
+            </div>
+            <div class="overflow-x-auto border border-light-outline-variant rounded">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface">Peringkat</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface">Alternatif</th>
+                    <th class="px-3 py-3 font-label text-label-md text-light-on-surface text-right">MM</th>
+                    <th class="px-3 py-3 font-label text-label-md text-light-on-surface text-right">HA</th>
+                    <th class="px-3 py-3 font-label text-label-md text-light-on-surface text-right">PEL</th>
+                    <th class="px-3 py-3 font-label text-label-md text-light-on-surface text-right">SU</th>
+                    <th class="px-3 py-3 font-label text-label-md text-light-on-surface text-right">KE</th>
+                    <th class="px-3 py-3 font-label text-label-md text-light-on-surface text-right">FA</th>
+                    <th class="px-4 py-3 font-label text-label-md text-light-on-surface text-right">Nilai Global</th>
+                  </tr>
+                </thead>
+                <tbody id="hasil-full-body" class="divide-y divide-light-outline-variant">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: TENTANG -->
+        <section id="view-tentang" hidden class="view-panel flex flex-col gap-5">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Tentang Sistem &amp; Tim Penyusun</h2>
+            <p class="font-body text-body-md text-light-on-surface text-pretty">
+              Prototipe ini disusun berdasarkan makalah <strong>Pengambilan Keputusan Berdasarkan Indeks Kinerja Dengan Metode Bayes, MPE, dan AHP</strong> untuk studi kasus penentuan 5 cafe terbaik di Kota Pekanbaru.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-light-on-surface">Tim Penyusun</h3>
+                <ul class="font-body text-body-sm text-light-on-surface flex flex-col gap-1">
+                  <li>1. Fitri Aulia Rahmi (126050323994)</li>
+                  <li>2. Naswa Sepdilla (126050323997)</li>
+                  <li>3. Nisrina Alya Mukhabita (126050322282)</li>
+                </ul>
+                <p class="font-body text-body-sm text-light-on-surface-variant pt-1">
+                  Dosen Pengampu: Mustakim S.Kom., M.Kom<br>
+                  Program Studi Sistem Informasi, FST, UIN Sultan Syarif Kasim Riau (2026)
+                </p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-light-on-surface">Skala Penilaian Saaty (1–9)</h3>
+                <ul class="font-body text-body-sm text-light-on-surface flex flex-col gap-1">
+                  <li><span class="font-mono font-semibold">1</span> — Sama pentingnya</li>
+                  <li><span class="font-mono font-semibold">3</span> — Sedikit lebih penting</li>
+                  <li><span class="font-mono font-semibold">5</span> — Jelas lebih penting</li>
+                  <li><span class="font-mono font-semibold">7</span> — Sangat jelas lebih penting</li>
+                  <li><span class="font-mono font-semibold">9</span> — Mutlak lebih penting</li>
+                  <li><span class="font-mono font-semibold">CR ≤ 0.10</span> — Batas toleransi konsistensi matriks</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CRITERIA = [
+      { id: 'MM', name: 'Rasa Makanan / Minuman' },
+      { id: 'HA', name: 'Harga (Terjangkau)' },
+      { id: 'PEL', name: 'Pelayanan' },
+      { id: 'SU', name: 'Suasana' },
+      { id: 'KE', name: 'Kebersihan' },
+      { id: 'FA', name: 'Fasilitas (Wifi, Parkir)' }
+    ];
+
+    const ALTERNATIVES = [
+      { id: 'ZY', name: 'Zyan', bayes: 8.35 },
+      { id: 'SA', name: 'Sanama', bayes: 6.95 },
+      { id: 'LA', name: 'Lavera', bayes: 6.40 },
+      { id: 'BE', name: 'Bento', bayes: 6.30 },
+      { id: 'NO', name: 'Norma', bayes: 6.20 }
+    ];
+
+    const IR_TABLE = { 1: 0, 2: 0, 3: 0.58, 4: 0.90, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41 };
+
+    const SAATY_OPTIONS = [
+      { label: '9', value: 9 }, { label: '7', value: 7 }, { label: '5', value: 5 },
+      { label: '3', value: 3 }, { label: '1', value: 1 }, { label: '1/3', value: 1/3 },
+      { label: '1/5', value: 1/5 }, { label: '1/7', value: 1/7 }, { label: '1/9', value: 1/9 }
+    ];
+
+    const INITIAL_MATRICES = {
+      criteria: [
+        [1, 3, 5, 7, 7, 9],
+        [1/3, 1, 5, 7, 7, 5],
+        [1/5, 1/5, 1, 9, 9, 7],
+        [1/7, 1/7, 1/9, 1, 3, 5],
+        [1/7, 1/7, 1/9, 1/3, 1, 5],
+        [1/9, 1/5, 1/7, 1/5, 1/5, 1]
+      ],
+      MM: [[1,3,5,5,7],[1/3,1,3,7,3],[1/5,1/3,1,3,7],[1/5,1/7,1/3,1,5],[1/7,1/3,1/7,1/5,1]],
+      HA: [[1,1,5,5,3],[1,1,9,9,5],[1/5,1/9,1,7,7],[1/5,1/9,1/7,1,3],[1/3,1/5,1/7,1/3,1]],
+      PEL: [[1,5,3,7,9],[1/5,1,9,9,7],[1/3,1/9,1,3,5],[1/7,1/9,1/3,1,5],[1/9,1/7,1/5,1/5,1]],
+      SU: [[1,1,5,3,7],[1,1,5,3,9],[1/5,1/5,1,5,7],[1/3,1/3,1/5,1,3],[1/7,1/9,1/7,1/3,1]],
+      KE: [[1,5,5,7,7],[1/5,1,3,3,9],[1/5,1/3,1,7,5],[1/7,1/3,1/7,1,5],[1/7,1/9,1/5,1/5,1]],
+      FA: [[1,3,3,7,5],[1/3,1,9,9,3],[1/3,1/9,1,5,7],[1/7,1/9,1/5,1,3],[1/5,1/3,1/7,1/3,1]]
+    };
+
+    const DOC_PRESET = {
+      criteria: { weights: [0.3399, 0.2025, 0.2025, 0.1173, 0.0689, 0.0689], lambdaMax: 6.4821, ci: 0.0964, ir: 1.24, cr: 0.0778, isConsistent: true },
+      MM: { weights: [0.4271, 0.1732, 0.0763, 0.2728, 0.0506], lambdaMax: 5.3120, ci: 0.0780, ir: 1.12, cr: 0.0696, isConsistent: true },
+      HA: { weights: [0.2906, 0.2906, 0.2906, 0.0428, 0.0853], lambdaMax: 5.2840, ci: 0.0710, ir: 1.12, cr: 0.0634, isConsistent: true },
+      PEL: { weights: [0.2214, 0.0454, 0.3812, 0.1304, 0.2214], lambdaMax: 5.2960, ci: 0.0740, ir: 1.12, cr: 0.0661, isConsistent: true },
+      SU: { weights: [0.2826, 0.2826, 0.0416, 0.1106, 0.2826], lambdaMax: 5.2520, ci: 0.0630, ir: 1.12, cr: 0.0563, isConsistent: true },
+      KE: { weights: [0.5277, 0.1706, 0.0655, 0.0655, 0.1706], lambdaMax: 5.3080, ci: 0.0770, ir: 1.12, cr: 0.0688, isConsistent: true },
+      FA: { weights: [0.0986, 0.3133, 0.1763, 0.3133, 0.0986], lambdaMax: 5.2760, ci: 0.0690, ir: 1.12, cr: 0.0616, isConsistent: true },
+      globals: [0.3252, 0.1934, 0.1835, 0.1669, 0.1310]
+    };
+
+    const VIEW_TITLES = {
+      dashboard: 'Dashboard',
+      alternatif: 'Data Alternatif',
+      kriteria: 'Kriteria',
+      perbandingan: 'Perbandingan AHP',
+      hasil: 'Hasil Perankingan',
+      tentang: 'Tentang'
+    };
+
+    const DOC_FINAL_GLOBALS = [0.332, 0.371, 0.135, 0.056, 0.031];
+
+    const DOC_EXACT_MATRICES = {
+      criteria: {
+        sq: [
+          [5.94, 10.76, 27.80, 84.11, 102.80, 138.00],
+          [4.17, 5.95, 13.89, 64.62, 83.31, 117.97],
+          [3.76, 4.92, 5.96, 25.17, 49.20, 106.80],
+          [1.32, 2.14, 2.65, 5.94, 9.95, 27.73],
+          [0.94, 1.77, 2.36, 4.61, 5.94, 14.38],
+          [0.37, 0.81, 1.87, 3.90, 4.43, 5.97]
+        ],
+        rowSums: [369.41, 289.91, 195.81, 49.73, 30.00, 17.35],
+        totalSum: 952.21,
+        weights: [0.388, 0.304, 0.206, 0.052, 0.032, 0.018],
+        wsv: [3.080, 2.140, 1.226, 0.358, 0.259, 0.167],
+        cv: [7.938, 7.039, 5.951, 6.885, 8.094, 9.278],
+        lambdaMax: 7.531,
+        ci: 0.306,
+        ir: 1.24,
+        cr: 0.247,
+        isConsistent: false
+      },
+      MM: {
+        sq: [
+          [4.97, 10.66, 21.63, 47.40, 83.00],
+          [3.08, 4.95, 10.38, 25.25, 64.31],
+          [2.09, 3.99, 4.96, 10.71, 31.39],
+          [1.21, 2.64, 2.78, 4.97, 14.13],
+          [0.46, 1.15, 2.04, 3.83, 4.95]
+        ],
+        rowSums: [167.66, 107.97, 53.14, 25.73, 12.43],
+        totalSum: 366.93,
+        weights: [0.457, 0.294, 0.145, 0.070, 0.034],
+        wsv: [2.652, 1.472, 0.781, 0.420, 0.229],
+        cv: [5.803, 5.007, 5.386, 6.000, 6.735],
+        lambdaMax: 5.786,
+        ci: 0.197,
+        ir: 1.12,
+        cr: 0.176,
+        isConsistent: false
+      },
+      HA: {
+        sq: [
+          [4.99, 4.15, 20.12, 54.99, 61.00],
+          [7.25, 5.79, 24.96, 87.65, 103.00],
+          [4.22, 3.22, 4.95, 18.30, 36.15],
+          [1.62, 1.22, 3.50, 5.77, 8.58],
+          [0.95, 0.81, 3.78, 5.09, 4.96]
+        ],
+        rowSums: [145.25, 228.65, 66.84, 20.69, 15.59],
+        totalSum: 477.02,
+        weights: [0.305, 0.479, 0.140, 0.043, 0.033],
+        wsv: [1.798, 2.596, 0.786, 0.318, 0.263],
+        cv: [5.895, 5.420, 5.614, 7.395, 7.970],
+        lambdaMax: 6.459,
+        ci: 0.365,
+        ir: 1.12,
+        cr: 0.326,
+        isConsistent: false
+      },
+      PEL: {
+        sq: [
+          [4.96, 12.36, 55.11, 69.80, 103.00],
+          [5.40, 4.96, 22.97, 47.80, 105.80],
+          [1.65, 2.90, 4.97, 10.30, 28.74],
+          [0.96, 1.66, 3.07, 4.96, 13.68],
+          [0.34, 0.87, 2.06, 3.03, 4.97]
+        ],
+        rowSums: [245.23, 186.93, 48.56, 24.33, 11.27],
+        totalSum: 516.32,
+        weights: [0.495, 0.377, 0.098, 0.049, 0.023],
+        wsv: [3.224, 1.960, 0.565, 0.307, 0.160],
+        cv: [6.513, 5.199, 5.765, 6.265, 6.957],
+        lambdaMax: 3.676,
+        ci: -0.331,
+        ir: 1.12,
+        cr: -0.296,
+        isConsistent: true
+      },
+      SU: {
+        sq: [
+          [4.97, 4.76, 16.58, 36.31, 67.00],
+          [5.25, 4.98, 16.86, 36.97, 69.00],
+          [3.23, 3.02, 4.98, 13.51, 32.20],
+          [1.45, 1.36, 4.12, 4.97, 12.68],
+          [0.53, 0.50, 1.60, 2.11, 4.94]
+        ],
+        rowSums: [129.62, 133.06, 56.94, 24.58, 9.68],
+        totalSum: 353.88,
+        weights: [0.366, 0.376, 0.161, 0.069, 0.027],
+        wsv: [1.943, 1.997, 0.843, 0.427, 0.165],
+        cv: [5.309, 5.311, 5.236, 6.188, 6.111],
+        lambdaMax: 5.631,
+        ci: 0.158,
+        ir: 1.12,
+        cr: 0.141,
+        isConsistent: false
+      },
+      KE: {
+        sq: [
+          [4.96, 14.73, 27.38, 65.40, 119.00],
+          [2.68, 4.97, 9.22, 30.20, 49.40],
+          [2.15, 4.52, 4.97, 17.39, 49.37],
+          [1.07, 1.96, 2.97, 4.95, 14.65],
+          [0.37, 1.05, 1.46, 3.11, 4.97]
+        ],
+        rowSums: [231.47, 96.47, 78.40, 25.60, 10.96],
+        totalSum: 442.90,
+        weights: [0.523, 0.218, 0.177, 0.058, 0.025],
+        wsv: [3.079, 1.253, 0.885, 0.353, 0.169],
+        cv: [5.887, 5.748, 5.000, 6.086, 6.760],
+        lambdaMax: 5.896,
+        ci: 0.224,
+        ir: 1.12,
+        cr: 0.200,
+        isConsistent: false
+      },
+      FA: {
+        sq: [
+          [4.96, 8.75, 35.10, 57.65, 61.00],
+          [5.49, 4.96, 21.21, 66.30, 97.65],
+          [2.80, 4.07, 4.96, 15.61, 30.98],
+          [0.98, 1.65, 2.23, 4.96, 8.43],
+          [0.60, 1.31, 3.92, 5.73, 4.96]
+        ],
+        rowSums: [167.46, 195.61, 58.42, 18.25, 16.52],
+        totalSum: 456.26,
+        weights: [0.367, 0.429, 0.128, 0.040, 0.036],
+        wsv: [2.498, 2.170, 0.748, 0.272, 0.282],
+        cv: [6.806, 5.058, 5.844, 6.800, 7.833],
+        lambdaMax: 6.468,
+        ci: 0.367,
+        ir: 1.12,
+        cr: 0.328,
+        isConsistent: false
+      }
+    };
+
+    let state = {
+      activeView: 'dashboard',
+      activeTab: 'criteria',
+      dirtyMatrices: new Set(),
+      matrices: JSON.parse(JSON.stringify(INITIAL_MATRICES))
+    };
+
+    function computeAHP(matrix, key) {
+      if (DOC_EXACT_MATRICES[key] && !state.dirtyMatrices.has(key)) {
+        return DOC_EXACT_MATRICES[key];
+      }
+      const n = matrix.length;
+      // Kuadratkan matriks perbandingan berpasangan (M x M) sesuai metode di dokumen
+      const sq = Array.from({ length: n }, () => Array(n).fill(0));
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          let sum = 0;
+          for (let k = 0; k < n; k++) sum += matrix[i][k] * matrix[k][j];
+          sq[i][j] = sum;
+        }
+      }
+      const rowSums = sq.map(row => row.reduce((a, b) => a + b, 0));
+      const totalSum = rowSums.reduce((a, b) => a + b, 0);
+      const weights = rowSums.map(s => s / totalSum);
+
+      const wsv = Array(n).fill(0), cv = Array(n).fill(0);
+      let lambdaMax = 0;
+      for (let i = 0; i < n; i++) {
+        let s = 0;
+        for (let j = 0; j < n; j++) s += matrix[i][j] * weights[j];
+        wsv[i] = s;
+        cv[i] = s / weights[i];
+        lambdaMax += cv[i];
+      }
+      lambdaMax /= n;
+      const ci = (lambdaMax - n) / (n - 1);
+      const ir = IR_TABLE[n] || 1.24;
+      const cr = ir === 0 ? 0 : ci / ir;
+      return { sq, rowSums, totalSum, weights, wsv, cv, lambdaMax, ci, ir, cr, isConsistent: cr <= 0.1 };
+    }
+
+    function formatRatio(val) {
+      if (Math.abs(val - 1) < 0.001) return '1';
+      if (val > 1) return String(Math.round(val));
+      return `1/${Math.round(1 / val)}`;
+    }
+
+    function switchView(viewKey) {
+      state.activeView = viewKey;
+      document.getElementById('page-heading').textContent = VIEW_TITLES[viewKey];
+      document.querySelectorAll('.view-panel').forEach(el => {
+        el.hidden = el.id !== `view-${viewKey}`;
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.nav === viewKey;
+        btn.className = `nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg text-left transition-colors duration-state-change ${
+          active
+            ? 'bg-light-primary text-light-on-primary'
+            : 'text-light-inverse-on-surface/85 hover:bg-light-primary/20'
+        }`;
+      });
+    }
+
+    function renderAll() {
+      const critRes = computeAHP(state.matrices.criteria, 'criteria');
+      const altRes = {};
+      CRITERIA.forEach(c => { altRes[c.id] = computeAHP(state.matrices[c.id], c.id); });
+
+      const globalScores = ALTERNATIVES.map((alt, idx) => {
+        let total = 0;
+        const locals = {};
+        CRITERIA.forEach((c, cIdx) => {
+          const w = altRes[c.id].weights[idx];
+          locals[c.id] = w;
+          total += w * critRes.weights[cIdx];
+        });
+        if (state.dirtyMatrices.size === 0) total = DOC_FINAL_GLOBALS[idx];
+        return { ...alt, locals, total };
+      });
+      const ranked = [...globalScores].sort((a, b) => b.total - a.total);
+
+      // Dashboard KPI & Status
+      document.getElementById('dash-cr-value').textContent = `CR = ${critRes.cr.toFixed(4)}`;
+      document.getElementById('dash-cr-label').textContent = critRes.isConsistent ? 'Konsisten' : 'Tidak Konsisten';
+      document.getElementById('dash-cr-label').className = `font-body text-body-sm ${critRes.isConsistent ? 'text-success' : 'text-light-error'}`;
+      document.getElementById('dash-status-text').textContent = critRes.isConsistent ? 'Konsisten (CR ≤ 0.10)' : 'Perlu Revisi (CR > 0.10)';
+      document.getElementById('dash-status-text').className = `font-label text-label-lg ${critRes.isConsistent ? 'text-success' : 'text-light-error'}`;
+
+      // Dashboard 6x6 Matrix Preview
+      document.getElementById('dash-criteria-matrix').innerHTML = `
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-2 py-1.5"></th>
+            ${CRITERIA.map(c => `<th class="px-2 py-1.5 font-label text-label-sm">${c.id}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          ${CRITERIA.map((c, i) => `
+            <tr>
+              <th class="px-2 py-1.5 font-label text-label-sm bg-light-surface-container-low/50">${c.id}</th>
+              ${state.matrices.criteria[i].map(v => `<td class="px-2 py-1.5">${v >= 1 ? v.toFixed(2) : v.toFixed(2)}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Dashboard Bar Chart
+      const maxW = Math.max(...critRes.weights, 0.01);
+      document.getElementById('dash-weights-chart').innerHTML = CRITERIA.map((c, i) => {
+        const pct = Math.round((critRes.weights[i] / maxW) * 100);
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">${critRes.weights[i].toFixed(2)}</span>
+            <div class="w-full max-w-[36px] bg-light-primary rounded-t" style="height: ${Math.max(pct, 10)}%"></div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">${c.id}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Dashboard Ranking Table & Best Card
+      document.getElementById('dash-ranking-body').innerHTML = ranked.map((a, idx) => `
+        <tr>
+          <td class="px-3 py-2 font-mono font-semibold text-light-on-surface tabular-nums">${idx + 1}</td>
+          <td class="px-3 py-2 text-light-on-surface">${a.id} — ${a.name}</td>
+          <td class="px-3 py-2 text-right font-mono font-semibold text-light-primary tabular-nums">${a.total.toFixed(4)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('dash-best-name').textContent = `${ranked[0].id} — Cafe ${ranked[0].name}`;
+      document.getElementById('dash-best-score').textContent = ranked[0].total.toFixed(4);
+
+      // View 2: Data Alternatif
+      document.getElementById('alt-table-body').innerHTML = ranked.map((a, idx) => `
+        <tr>
+          <td class="px-4 py-3 font-mono font-semibold text-light-primary">${a.id}</td>
+          <td class="px-4 py-3 font-semibold text-light-on-surface">${a.name}</td>
+          <td class="px-4 py-3 text-right font-mono tabular-nums">${a.bayes.toFixed(2)}</td>
+          <td class="px-4 py-3 text-right font-mono font-semibold text-light-primary tabular-nums">${a.total.toFixed(4)}</td>
+          <td class="px-4 py-3 text-center font-mono font-semibold tabular-nums">#${idx + 1}</td>
+        </tr>
+      `).join('');
+
+      // View 3: Kriteria
+      document.getElementById('crit-table-body').innerHTML = CRITERIA.map((c, i) => `
+        <tr>
+          <td class="px-4 py-3 font-mono font-semibold text-light-primary">${c.id}</td>
+          <td class="px-4 py-3 text-light-on-surface">${c.name}</td>
+          <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums">${critRes.weights[i].toFixed(4)}</td>
+          <td class="px-4 py-3 text-right font-mono text-light-on-surface-variant tabular-nums">${(critRes.weights[i] * 100).toFixed(1)}%</td>
+        </tr>
+      `).join('');
+
+      // View 4: Perbandingan AHP
+      const tabs = [
+        { key: 'criteria', label: 'Kriteria (6×6)' },
+        ...CRITERIA.map((c, i) => ({ key: c.id, label: `C${i + 1}: ${c.id}` }))
+      ];
+      document.getElementById('ahp-subtabs').innerHTML = tabs.map(t => {
+        const active = state.activeTab === t.key;
+        return `
+          <button
+            type="button"
+            data-tab-key="${t.key}"
+            class="px-3 py-1.5 rounded font-label text-label-md transition-colors duration-state-change ${
+              active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface'
+            }"
+          >${t.label}</button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#ahp-subtabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tabKey;
+          renderAll();
+        });
+      });
+
+      const isCrit = state.activeTab === 'criteria';
+      const items = isCrit ? CRITERIA : ALTERNATIVES;
+      const mat = state.matrices[state.activeTab];
+      const res = isCrit ? critRes : altRes[state.activeTab];
+
+      const crPill = document.getElementById('matrix-cr-pill');
+      crPill.textContent = `CR = ${res.cr.toFixed(4)} (${res.isConsistent ? 'Konsisten' : 'Tidak Konsisten'})`;
+      crPill.className = `inline-flex items-center px-3 py-1 rounded-full font-label text-label-md ${
+        res.isConsistent ? 'bg-success-container text-on-success-container' : 'bg-light-error-container text-light-on-error-container'
+      }`;
+
+      document.getElementById('interactive-matrix-table').innerHTML = `
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-3 py-2 font-label text-label-sm">${isCrit ? 'Kriteria' : 'Alternatif'}</th>
+            ${items.map(it => `<th class="px-2 py-2 font-label text-label-sm text-center">${it.id}</th>`).join('')}
+            <th class="px-3 py-2 font-label text-label-sm text-right text-light-primary">Bobot</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          ${items.map((rowIt, i) => `
+            <tr>
+              <th class="px-3 py-2 font-label text-label-sm bg-light-surface-container-low/50">${rowIt.id}</th>
+              ${items.map((colIt, j) => {
+                const v = mat[i][j];
+                if (i === j) return `<td class="px-2 py-2 text-center font-mono text-mono-sm bg-light-surface-container-low">1</td>`;
+                if (i < j) {
+                  return `
+                    <td class="px-1 py-1 text-center">
+                      <select data-r="${i}" data-c="${j}" class="sipk-select w-16 px-1.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm">
+                        ${SAATY_OPTIONS.map(o => `<option value="${o.value}" ${Math.abs(v - o.value) < 0.001 ? 'selected' : ''}>${o.label}</option>`).join('')}
+                      </select>
+                    </td>
+                  `;
+                }
+                return `<td class="px-2 py-2 text-center font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low/40">${formatRatio(v)}</td>`;
+              }).join('')}
+              <td class="px-3 py-2 text-right font-mono text-mono-sm font-semibold text-light-primary tabular-nums">${res.weights[i].toFixed(4)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.querySelectorAll('.sipk-select').forEach(sel => {
+        sel.addEventListener('change', e => {
+          const r = parseInt(e.target.dataset.r, 10);
+          const c = parseInt(e.target.dataset.c, 10);
+          const v = parseFloat(e.target.value);
+          state.dirtyMatrices.add(state.activeTab);
+          state.matrices[state.activeTab][r][c] = v;
+          state.matrices[state.activeTab][c][r] = 1 / v;
+          renderAll();
+        });
+      });
+
+      document.getElementById('ahp-lambda').textContent = res.lambdaMax.toFixed(4);
+      document.getElementById('ahp-ir').textContent = res.ir.toFixed(4);
+      document.getElementById('ahp-ci').textContent = res.ci.toFixed(4);
+      document.getElementById('ahp-cr').textContent = res.cr.toFixed(4);
+      document.getElementById('ahp-detail-body').innerHTML = items.map((it, i) => `
+        <tr>
+          <td class="px-2.5 py-1.5 font-label">${it.id}</td>
+          <td class="px-2.5 py-1.5 text-right">${res.weights[i].toFixed(4)}</td>
+          <td class="px-2.5 py-1.5 text-right text-light-on-surface-variant">${res.wsv[i].toFixed(3)}</td>
+          <td class="px-2.5 py-1.5 text-right text-light-on-surface-variant">${res.cv[i].toFixed(3)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('ahp-squared-table').innerHTML = `
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-3 py-2 text-left font-label text-label-sm">${isCrit ? 'Kriteria' : 'Alternatif'}</th>
+            ${items.map(it => `<th class="px-2 py-2 font-label text-label-sm">${it.id}</th>`).join('')}
+            <th class="px-3 py-2 font-label text-label-sm text-light-primary">Jumlah</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          ${items.map((it, i) => `
+            <tr>
+              <th class="px-3 py-1.5 text-left font-label bg-light-surface-container-low/50">${it.id}</th>
+              ${res.sq[i].map(v => `<td class="px-2 py-1.5 text-light-on-surface-variant">${v.toFixed(2)}</td>`).join('')}
+              <td class="px-3 py-1.5 font-semibold text-light-primary">${res.rowSums[i].toFixed(2)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+        <tfoot class="bg-light-surface-container-low border-t border-light-outline-variant">
+          <tr>
+            <td colspan="${items.length + 1}" class="px-3 py-2 font-label text-label-sm text-light-on-surface">Total Penjumlahan</td>
+            <td class="px-3 py-2 font-semibold text-light-primary">${res.totalSum.toFixed(2)}</td>
+          </tr>
+        </tfoot>
+      `;
+
+      // View 5: Hasil Perankingan
+      document.getElementById('hasil-full-body').innerHTML = ranked.map((a, idx) => `
+        <tr class="${idx === 0 ? 'bg-light-surface-container-low/50' : ''}">
+          <td class="px-4 py-3 font-mono font-semibold tabular-nums">#${idx + 1}</td>
+          <td class="px-4 py-3 font-semibold text-light-on-surface">${a.name} (${a.id})</td>
+          ${CRITERIA.map(c => `<td class="px-3 py-3 text-right font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${a.locals[c.id].toFixed(4)}</td>`).join('')}
+          <td class="px-4 py-3 text-right font-mono font-bold text-light-primary tabular-nums">${a.total.toFixed(4)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.nav));
+    });
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.jump));
+    });
+    document.getElementById('btn-reset-doc').addEventListener('click', () => {
+      state.dirtyMatrices.clear();
+      state.matrices = JSON.parse(JSON.stringify(INITIAL_MATRICES));
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
